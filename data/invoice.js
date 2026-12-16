@@ -29,7 +29,7 @@ const JSPDF_URL = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.
 const LOGO_URL = new URL("../assets/peziarah-wordmark-ink.png", import.meta.url).href;
 
 const INK = [26, 23, 18], MUTED = [138, 129, 114], LINE = [214, 203, 184], ACC = [108, 75, 166], PAPER = [239, 232, 218];
-const SELLER = ["Peziarah", "Muntilan, Magelang", "Jawa Tengah, Indonesia", "WA +62 815-4261-5445", "peziarah.com"];
+const SELLER = ["Peziarah", "SW Building Bali", "Indonesia", "WA +62 815-4261-5445", "peziarah.com"];
 
 let libPromise = null;
 function loadLib() {

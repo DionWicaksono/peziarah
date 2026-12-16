@@ -1,7 +1,7 @@
-# Upload — 20 November 2026: Bag Charm "Berkah Dalem" — Flazz +Rp 20K
+# Upload — 16 Desember 2026: Alamat pengirim di invoice/kuitansi jadi Bali
 
 Folder ini adalah SELURUH situs, disinkronkan dengan repo terbaru
-(commit fe34668, merge PR #1 lookbook) plus perubahan di bawah.
+(commit c6e579a) plus perubahan di bawah.
 Timpa semua isi repo / public_html dengan isi folder ini.
 
 ## Urutan upload
@@ -9,31 +9,23 @@ Tidak ada perubahan tracking/GTM. Langsung commit + push repo.
 
 ## Yang berubah
 
-**/produk/bagcharm-berkah-dalem/**
-- Pilihan CHIP KARTU: Mandiri e-Money Rp 250K, BCA Flazz Rp 270K (+Rp 20K).
-  Harga di halaman dan di keranjang ikut berubah saat Flazz dipilih;
-  catatan di bawah harga menulis "Chip BCA Flazz +Rp 20K."
-- Spesifikasi "Chip": "… atau BCA Flazz (+Rp 20K), pilih salah satu".
-- Versi statis halaman (untuk Google): daftar pilihan "BCA Flazz — +Rp 20K",
-  meta description menyebut "Flazz Rp 270K", JSON-LD Product sekarang
-  AggregateOffer 250000–270000 (sama seperti card holder).
+**data/invoice.js** — blok alamat penjual di kepala PDF (invoice dan
+kuitansi toko, juga invoice/kuitansi ziarah per termin) sekarang:
+  Peziarah
+  SW Building Bali
+  Indonesia
+  WA +62 815-4261-5445
+  peziarah.com
+Sebelumnya "Muntilan, Magelang / Jawa Tengah, Indonesia". Sama dengan
+alamat pengirim di label resi (data/label.js).
 
-**data/products.js** — `add: [0, 20000]` dan catatan per pilihan untuk
-bagcharm-berkah-dalem. Versi dinaikkan ke ?v=20261120 di semua file HTML
-(105 file), supaya cache 7 hari tidak menahan harga lama.
-
-**meta-catalog.csv** — baris bagcharm-berkah-dalem-2 (BCA Flazz) jadi
-270000.00 IDR.
-
-**llms.txt, sitemap.xml (lastmod halaman ini), README.txt** — disesuaikan.
+**admin/kuitansi/, admin/ziarah/** — invoice.js dimuat sebagai
+?v=20261216, supaya browser tidak memakai versi lama dari cache.
 
 ## Jumlah file berubah
-- 1 data (products.js), 1 halaman produk, 104 HTML lain (hanya ?v=),
-  meta-catalog.csv, llms.txt, sitemap.xml, README.txt, BACA-DULU.txt.
+4 (termasuk BACA-DULU.txt)
 
 ## Cek setelah upload
-1. Buka /produk/bagcharm-berkah-dalem/ → pilih BCA Flazz → harga jadi
-   Rp 270K; pilih Mandiri e-Money → Rp 250K.
-2. Flazz ke keranjang → /keranjang/ menunjukkan Rp 270K.
-3. Kalau Meta Commerce memakai feed meta-catalog.csv, tunggu sinkron
-   berikutnya (atau sinkron manual) supaya varian Flazz Rp 270K.
+- /admin/kuitansi/ → buat invoice percobaan → kepala PDF menulis
+  "SW Building Bali".
+- /admin/ziarah/ → buat invoice DP percobaan → alamat yang sama.
