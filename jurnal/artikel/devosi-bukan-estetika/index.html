@@ -225,7 +225,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </sc-if>
             <sc-if value="{{ b.isFigure }}">
               <figure style="margin:clamp(34px,4vw,48px) 0 0">
-                <div style="{{ b.mediaStyle }}">
+                <div role="img" aria-label="{{ b.alt }}" style="{{ b.mediaStyle }}">
                   <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#9A9083">{{ b.slot }}</div>
                 </div>
                 <figcaption style="margin-top:12px;font-size:14px;line-height:1.5;color:#8A8172;text-wrap:pretty">{{ b.caption }}</figcaption>
@@ -581,7 +581,10 @@ class Component extends DCLogic {
       anchor: b.h2 ? this.slugify(b.h2) : "",
       pStyle: "margin:clamp(20px,2.4vw,26px) 0 0;font-size:clamp(17px,2vw,20px);line-height:1.68;color:#3A342B;text-wrap:pretty",
       slot: b.figure ? "" : (b.slot || ""),
-      caption: b.caption || "",
+      caption: b.figure !== undefined && b.href
+        ? [(b.caption || "") + " ", window.React.createElement("a", { key: "l", href: b.href, target: "_blank", rel: "noopener", style: { color: "#6C4BA6", textDecoration: "underline" } }, b.link || "Sumber")]
+        : (b.caption || ""),
+      alt: b.alt || b.caption || "",
       mediaStyle: b.figure !== undefined
         ? (b.ratio ? this.ratioMedia(b.figure, b.ratio, m) : this.media(b.figure, m ? 260 : 420, 20))
         : "",

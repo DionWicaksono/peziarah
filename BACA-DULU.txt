@@ -12,7 +12,8 @@ Tidak ada perubahan tracking/GTM. Langsung commit + push repo.
 **jurnal/artikel/siapa-menyerahkan-mikrofon-altar/** — artikel baru,
 rubrik Editorial, penulis Redaksi Peziarah, 28 Desember 2026.
 Di bawah foto utama tertulis "Gambar hanya ilustrasi."; label yang sama
-ada di gambar pratinjau WhatsApp/Facebook (assets/og/).
+ada di gambar pratinjau WhatsApp/Facebook (assets/og/). Di tengah artikel
+ada tangkapan layar komentar @peziarahsociety dengan tautan ke Instagram.
 
 **data/journal.js, data/post-bodies.js** — metadata dan isi artikel.
 Dimuat sebagai ?v=20261228 di semua halaman yang memakainya (beranda,
@@ -27,15 +28,8 @@ juga ikut diperbarui: jumlah produk 46 -> 48 dan harga produk terbaru.
 
 **sitemap.xml, llms.txt, README.txt** — ikut diperbarui.
 
-## Foto dari Instagram (opsional, manual)
-1. Simpan foto sebagai assets/natal-2026-instagram.jpg.
-2. Buka data/post-bodies.js, cari "FOTO INSTAGRAM".
-3. Ganti NAMA_AKUN, lalu hapus // di awal baris "figure".
-   Foto mendatar: ganti "4 / 5" jadi "16 / 9".
-Kalau dilewati, artikel tampil normal tanpa foto kedua.
-
 ## Jumlah file berubah
-42 (termasuk BACA-DULU.txt)
+43 (termasuk BACA-DULU.txt)
 
 ## Cek setelah upload
 - /jurnal/artikel/siapa-menyerahkan-mikrofon-altar/ -> foto tampil,

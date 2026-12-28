@@ -8,6 +8,7 @@
 //   { h2: "subjudul" }
 //   { quote: "kutipan besar", by: "opsional" }
 //   { figure: "/assets/foo.webp", slot: "[ caption placeholder ]", caption: "keterangan" }
+//     figure boleh ditambah alt, serta href + link (tautan di akhir caption)
 //   { list: ["poin", "poin"] }                      bullet
 //   { box: "Bekal Praktis", rows: [["Rute","..."]] } kotak info di tengah artikel
 //
@@ -20,16 +21,15 @@ export const BODIES = {
   "siapa-menyerahkan-mikrofon-altar": [
     {"p": "Setiap Natal tiba, ada satu ritual tahunan di negeri ini yang jadwalnya hampir seketat Misa Vigili: kunjungan pejabat dan aparat ke gereja. Tahun 2026 ini, ritual itu akhirnya meledak jadi bahan gunjingan massal."},
     {"p": "Di Kalideres, umat mengeluh di Threads karena seorang Staf Khusus Menteri Agama berdiri berpidato 15 sampai 20 menit menjelang berkat penutup—lengkap dengan cerita kuliah dan petuah kebangsaan. Di Surabaya, rombongan kamera pejabat dikritik karena menyerbu area panti imam meski kabarnya sudah ada larangan. Di Semarang, kunjungan Forkopimda saat Natal kembali memicu pertanyaan yang sama: sejak kapan Malam Natal berubah menjadi panggung protokoler?"},
-    // FOTO INSTAGRAM: simpan foto sebagai assets/natal-2026-instagram.jpg, ganti NAMA_AKUN, lalu hapus // di awal baris berikut.
-    // {"figure": "/assets/natal-2026-instagram.jpg", "ratio": "4 / 5", "caption": "Foto: Instagram @NAMA_AKUN"},
     {"p": "Lini masa pun kompak meluapkan amarah. Kalimat pamungkasnya seragam: *pejabat tidak punya etika, tidak hormat pada ruang sakral, dan mencuri kekhusyukan umat*."},
     {"p": "Tunggu sebentar. Sebelum kita sibuk merajam tamu yang datang dengan senyum lima jari dan pasukan fotografer, mari ajukan satu pertanyaan yang jauh lebih tidak nyaman: **memangnya siapa yang memberi mereka panggung?**"},
-    {"p": "Pejabat itu tidak menjebol pintu sakristi dengan linggis. Mereka tidak merampas mikrofon dari tangan prodiakon dalam adegan laga. Mereka berdiri di altar karena **diizinkan**. Mereka berpidato sebelum berkat penutup karena **diberi jadwal**. Mereka merasa sah naik ke panti imam karena **kita sendiri yang mempersilakan**."},
+    {"p": "Pejabat itu tidak menjebol pintu sakristi dengan linggis. Mereka tidak merampas mikrofon dari tangan prodiakon dalam adegan laga. Mereka berdiri di altar karena **diizinkan**. Mereka berpidato sebelum berkat penutup karena **diberi waktu**. Mereka merasa sah naik ke panti imam karena **kita sendiri yang mempersilakan**."},
     {"h2": "Mentalitas Tuan Rumah yang Terlalu Takut"},
     {"p": "Mari jujur pada diri sendiri. Sudah terlalu lama Gereja di Indonesia terjebak dalam sindrom minoritas yang terlalu sopan—sampai lupa caranya berkata *tidak*."},
     {"p": "Begitu ada kabar rombongan pejabat, stafsus, atau aparat keamanan akan mampir saat Misa Malam Natal, panitia langsung panik mode penuh. Protokol liturgi yang selama ini diajarkan dengan ketat di kelas katekese mendadak lentur seperti karet gelang. Barisan depan disterilkan. Petugas keamanan gereja berubah fungsi jadi pengawal tamu VIP. Bahkan urutan doa dan berkat penutup rela di-“pause” demi memberi waktu sambutan—seakan-akan Tuhan pun diminta menunggu sebentar karena *protokoler* harus selesai dulu."},
     {"p": "Kita marah ketika juru kamera pejabat menerobos panti imam. Pertanyaan sederhananya: kalau satu orang umat biasa berjalan naik ke dekat altar sambil mengacungkan ponsel untuk bikin konten TikTok, apakah petugas liturgi akan diam saja? Tidak. Dalam sepuluh detik, tatapan tajam ibu-ibu tatib dan bisikan tegas prodiakon sudah cukup membuatnya mundur teratur."},
     {"p": "Lalu mengapa keberanian yang sama mendadak menguap ketika lensa kamera itu menempel di belakang bahu seorang pejabat?"},
+    {"figure": "/assets/komentar-peziarahsociety.webp", "ratio": "1080 / 450", "alt": "Tangkapan layar komentar @peziarahsociety: Tadinya saya cenderung menyalahkan pihak yg onoh. Tp trs kemudian mikir. Kl pihak gerejanya tegas, apa iya bakal gitu jg? Pengurus gereja jgn cm bisa galak ke umat (sendiri). Semoga ke depannya bisa jd pembelajaran", "caption": "Komentar kami di Instagram, @peziarahsociety.", "href": "https://www.instagram.com/p/DheJ9-cT1sC/", "link": "Lihat postingannya"},
     {"h2": "Kerukunan Tidak Butuh Podium di Dalam Liturgi"},
     {"p": "Tidak ada yang menolak kehadiran negara untuk menjamin keamanan ibadah atau menyampaikan salam persaudaraan lintas iman. Itu hal baik dan patut diapresiasi."},
     {"p": "Tetapi ada garis batas yang sangat jelas antara **menghormati perayaan** dan **menyelipkan agenda ke dalam ibadah**. Dalam tradisi Katolik, panti imam dan rangkaian liturgi bukanlah ruang serbaguna. Tidak ada pejabat yang berpidato 20 menit di tengah rakaat salat Id, dan tak seorang pun akan menganggapnya wajar. Mengapa di dalam gereja, batas sesederhana itu justru kabur?"},
