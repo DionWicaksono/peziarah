@@ -28,8 +28,8 @@
 <link rel="modulepreload" href="/data/products.js?v=20261120">
 <link rel="modulepreload" href="/data/cart.js?v=20261109">
 <link rel="modulepreload" href="/data/verses.js">
-<link rel="modulepreload" href="/data/journal.js?v=20261109">
-<link rel="modulepreload" href="/data/post-bodies.js?v=20261109">
+<link rel="modulepreload" href="/data/journal.js?v=20261228">
+<link rel="modulepreload" href="/data/post-bodies.js?v=20261228">
 <script defer src="/support.js?v=20261110"></script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -189,7 +189,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="{{ heroStyle }}">
       <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#9A9083">{{ heroSlot }}</div>
     </div>
-    <div style="max-width:1400px;margin:8px auto 0;padding:0 2px;text-align:right;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#9A9083">{{ photoCredit }}</div>
+    <div style="max-width:1400px;margin:8px auto 0;padding:0 2px;text-align:right;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.04em;color:#5C5347">{{ photoCredit }}</div>
 
     <div style="max-width:1180px;margin:0 auto;padding:clamp(34px,4.5vw,60px) 28px 0;display:grid;justify-content:center;align-items:start;grid-template-columns:{{ bodyCols }}">
 
@@ -219,7 +219,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </sc-if>
             <sc-if value="{{ b.isFigure }}">
               <figure style="margin:clamp(34px,4vw,48px) 0 0">
-                <div style="{{ b.mediaStyle }}">
+                <div role="img" aria-label="{{ b.alt }}" style="{{ b.mediaStyle }}">
                   <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#9A9083">{{ b.slot }}</div>
                 </div>
                 <figcaption style="margin-top:12px;font-size:14px;line-height:1.5;color:#8A8172;text-wrap:pretty">{{ b.caption }}</figcaption>
@@ -402,6 +402,7 @@ const BIOS = {
   "Maria Kusumaningrum": "Menulis soal tempat dan orang yang menjaganya. Berbasis di Yogyakarta.",
   "Renata Silalahi": "Editor Jurnal Peziarah. Menulis soal motif, pengrajin, dan pasar.",
   "Dion Wicaksono": "Salah satu pendiri Peziarah. Menulis kolom suka-suka.",
+  "Redaksi Peziarah": "Tulisan bersama tim Jurnal Peziarah. Opini redaksi, bukan ajaran resmi Gereja.",
   "Bara Prawira": "Tato artist, kolaborator Terang Ink."
 };
 
@@ -435,7 +436,7 @@ class Component extends DCLogic {
     window.addEventListener("hashchange", readHash);
 
     import("/data/verses.js").then(m => this.setState({ verse: m.currentVerse() })).catch(() => {});
-    Promise.all([import("/data/journal.js?v=20261109"), import("/data/post-bodies.js?v=20261109")]).then(([j, b]) => {
+    Promise.all([import("/data/journal.js?v=20261228"), import("/data/post-bodies.js?v=20261228")]).then(([j, b]) => {
       POSTS = j.POSTS; PILLARS = j.PILLARS; BODIES = b.BODIES;
       this.setState({ loaded: true });
       readHash();
@@ -499,6 +500,15 @@ class Component extends DCLogic {
       progressStyle: `position:absolute;left:0;bottom:-1px;height:2px;background:${
         this.props.accent ?? "#6C4BA6"};width:${(this.state.progress * 100).toFixed(2)}%;transition:width 90ms linear`
     };
+  }
+
+  // **tebal** dan *miring* di data/post-bodies.js -> elemen React.
+  rich(s) {
+    if (typeof s !== "string" || !s.includes("*")) return s;
+    const h = window.React.createElement;
+    return s.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).filter(Boolean).map((x, i) =>
+      x.length > 4 && x.startsWith("**") ? h("strong", { key: i, style: { fontWeight: 600, color: "#1A1712" } }, x.slice(2, -2))
+      : x.length > 2 && x.startsWith("*") ? h("em", { key: i }, x.slice(1, -1)) : x);
   }
 
   slugify(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
@@ -580,15 +590,18 @@ class Component extends DCLogic {
         caption: f.caption || "",
         mediaStyle: `position:relative;aspect-ratio:${f.ratio || "4 / 3"};border-radius:18px;overflow:hidden;background:#EAE3D5 url("${f.figure}") center 42%/cover`
       })),
-      text: b.p || b.h2 || b.quote || b.box || b.cta || b.map || "",
+      text: b.p ? this.rich(b.p) : b.h2 || b.quote || b.box || b.cta || b.map || "",
       anchor: b.h2 ? this.slugify(b.h2) : "",
       pStyle: "margin:clamp(20px,2.4vw,26px) 0 0;font-size:clamp(17px,2vw,20px);line-height:1.68;color:#3A342B;text-wrap:pretty",
       slot: b.figure ? "" : (b.slot || ""),
-      caption: b.caption || "",
+      caption: b.figure !== undefined && b.href
+        ? [(b.caption || "") + " ", window.React.createElement("a", { key: "l", href: b.href, target: "_blank", rel: "noopener", style: { color: "#6C4BA6", textDecoration: "underline" } }, b.link || "Sumber")]
+        : (b.caption || ""),
+      alt: b.alt || b.caption || "",
       mediaStyle: b.figure !== undefined
         ? (b.ratio ? this.ratioMedia(b.figure, b.ratio, m) : this.media(b.figure, m ? 260 : 420, 20))
         : "",
-      items: b.list || [],
+      items: (b.list || []).map(x => this.rich(x)),
       rows: (b.rows || []).map(r => ({ k: r[0], v: r[1] }))
     }));
 

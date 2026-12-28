@@ -34,6 +34,15 @@ export const PILLARS = [
 ];
 
 export const POSTS = [
+  // Editorial terbaru di paling atas supaya muncul pertama di "Baru terbit".
+  { id: "siapa-menyerahkan-mikrofon-altar", pillar: "editorial",
+    title: "Jangan cuma salahkan pejabat: siapa yang menyerahkan mikrofon altar?",
+    dek: "Pejabat tidak menjebol pintu sakristi dengan linggis. Mereka berdiri di altar karena diizinkan.",
+    author: "Redaksi Peziarah", date: "28 Desember 2026", read: 4,
+    heroRatio: "16 / 9",
+    image: "/assets/mikrofon-altar.webp", slot: "",
+    photoCredit: "Gambar hanya ilustrasi." },
+
   { id: "muntilan-dua-hari", pillar: "produk", kolom: "Pengrajin",
     title: "Dua hari di Muntilan",
     dek: "Pak Sujadi sudah merangkai rosario sejak 1987. Ia menghitung dengan telinga, bukan mata.",

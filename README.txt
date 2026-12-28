@@ -16,7 +16,7 @@ Isi folder ini sudah siap di-upload apa adanya ke web root Hostinger
     ziarah/index.html         -> /ziarah/
     hampers/index.html        -> /hampers/
     jurnal/index.html         -> /jurnal/
-    jurnal/artikel/<slug>/    -> /jurnal/artikel/<slug>/  (12 artikel)
+    jurnal/artikel/<slug>/    -> /jurnal/artikel/<slug>/  (16 artikel)
     jurnal/artikel/index.html -> /jurnal/artikel/#<slug>   (link lama, tetap jalan)
     ziarah/rute/<slug>/       -> /ziarah/rute/<slug>/ (6 rute + custom)
     tentang/index.html        -> /tentang/
@@ -66,6 +66,9 @@ upload — ukuran filenya turun 80–90% tanpa beda terlihat di layar.
 CATATAN: artikel yang sudah ditulis utuh muncul otomatis di bagian
 "Baru terbit" di /jurnal/ — dasarnya keberadaan slug-nya di
 data/post-bodies.js. Tidak perlu ditandai manual.
+Di dalam p dan list, **tebal** dan *miring* otomatis jadi penekanan.
+Catatan di bawah foto utama (kredit foto, atau "Gambar hanya ilustrasi.")
+diisi lewat photoCredit di data/journal.js.
 
 CATATAN TEKNIS
 - Halaman ini HARUS diakses lewat http/https, bukan dibuka langsung

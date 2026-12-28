@@ -1,7 +1,7 @@
-# Upload — 16 Desember 2026: Alamat pengirim di invoice/kuitansi jadi Bali
+# Upload — 28 Desember 2026: Artikel "Siapa yang menyerahkan mikrofon altar?"
 
 Folder ini adalah SELURUH situs, disinkronkan dengan repo terbaru
-(commit c6e579a) plus perubahan di bawah.
+(commit cb268e1) plus perubahan di bawah.
 Timpa semua isi repo / public_html dengan isi folder ini.
 
 ## Urutan upload
@@ -9,23 +9,30 @@ Tidak ada perubahan tracking/GTM. Langsung commit + push repo.
 
 ## Yang berubah
 
-**data/invoice.js** — blok alamat penjual di kepala PDF (invoice dan
-kuitansi toko, juga invoice/kuitansi ziarah per termin) sekarang:
-  Peziarah
-  SW Building Bali
-  Indonesia
-  WA +62 815-4261-5445
-  peziarah.com
-Sebelumnya "Muntilan, Magelang / Jawa Tengah, Indonesia". Sama dengan
-alamat pengirim di label resi (data/label.js).
+**jurnal/artikel/siapa-menyerahkan-mikrofon-altar/** — artikel baru,
+rubrik Editorial, penulis Redaksi Peziarah, 28 Desember 2026.
+Di bawah foto utama tertulis "Gambar hanya ilustrasi."; label yang sama
+ada di gambar pratinjau WhatsApp/Facebook (assets/og/). Di tengah artikel
+ada tangkapan layar komentar @peziarahsociety dengan tautan ke Instagram.
 
-**admin/kuitansi/, admin/ziarah/** — invoice.js dimuat sebagai
-?v=20261216, supaya browser tidak memakai versi lama dari cache.
+**data/journal.js, data/post-bodies.js** — metadata dan isi artikel.
+Dimuat sebagai ?v=20261228 di semua halaman yang memakainya (beranda,
+jurnal, ziarah, rute).
+
+**jurnal/artikel/ (semua artikel)** — **tebal** dan *miring* di
+post-bodies.js sekarang tampil sebagai penekanan; catatan/kredit di bawah
+foto utama sedikit lebih besar dan lebih gelap supaya terbaca.
+
+**jurnal/, beranda** — artikel baru muncul di daftar. Teks statis beranda
+juga ikut diperbarui: jumlah produk 46 -> 48 dan harga produk terbaru.
+
+**sitemap.xml, llms.txt, README.txt** — ikut diperbarui.
 
 ## Jumlah file berubah
-4 (termasuk BACA-DULU.txt)
+43 (termasuk BACA-DULU.txt)
 
 ## Cek setelah upload
-- /admin/kuitansi/ → buat invoice percobaan → kepala PDF menulis
-  "SW Building Bali".
-- /admin/ziarah/ → buat invoice DP percobaan → alamat yang sama.
+- /jurnal/artikel/siapa-menyerahkan-mikrofon-altar/ -> foto tampil,
+  "Gambar hanya ilustrasi." terbaca di bawahnya.
+- /jurnal/ -> artikel ini pertama di "Baru terbit".
+- Kirim tautannya ke WhatsApp sendiri -> pratinjau memuat foto + label.
