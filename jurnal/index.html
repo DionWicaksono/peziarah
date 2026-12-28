@@ -27,8 +27,8 @@
 <link rel="modulepreload" href="/data/products.js?v=20261120">
 <link rel="modulepreload" href="/data/cart.js?v=20261109">
 <link rel="modulepreload" href="/data/verses.js">
-<link rel="modulepreload" href="/data/post-bodies.js?v=20261109">
-<link rel="modulepreload" href="/data/journal.js?v=20261109">
+<link rel="modulepreload" href="/data/post-bodies.js?v=20261228">
+<link rel="modulepreload" href="/data/journal.js?v=20261228">
 <script defer src="/support.js?v=20261110"></script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -84,6 +84,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#8A8172;margin:0 0 8px">Cerita Produk · Maria Kusumaningrum · 3 Mei 2026 · 14 MENIT</p>
 <p style="font-size:17px;line-height:1.68;color:#3A342B;max-width:64ch;margin:0 0 18px">Dari 40 penenun di satu kampung, tinggal sembilan. Delapan di antaranya berusia di atas 60.</p>
 <h2 style="font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(22px,3vw,32px);letter-spacing:-0.03em;margin:44px 0 16px" id="editorial">Editorial</h2>
+<h3 style="font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.024em;margin:26px 0 10px"><a href="/jurnal/artikel/siapa-menyerahkan-mikrofon-altar/" style="color:#6C4BA6;text-decoration:none">Jangan cuma salahkan pejabat: siapa yang menyerahkan mikrofon altar?</a></h3>
+<p style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#8A8172;margin:0 0 8px">Editorial · Redaksi Peziarah · 28 Desember 2026 · 4 MENIT</p>
+<p style="font-size:17px;line-height:1.68;color:#3A342B;max-width:64ch;margin:0 0 18px">Pejabat tidak menjebol pintu sakristi dengan linggis. Mereka berdiri di altar karena diizinkan.</p>
 <h3 style="font-family:'Archivo',Helvetica,Arial,sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.024em;margin:26px 0 10px"><a href="/jurnal/artikel/tuka-bethlehem-bali/" style="color:#6C4BA6;text-decoration:none">Lima menit dari rumah, dan aku tidak tahu</a></h3>
 <p style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#8A8172;margin:0 0 8px">Editorial · Dion Wicaksono · 14 September 2026 · 12 MENIT</p>
 <p style="font-size:17px;line-height:1.68;color:#3A342B;max-width:64ch;margin:0 0 18px">Gereja Katolik pertama di Bali berdiri di ujung jalan yang kulewati dua kali sehari. Aku baru tahu dari internet.</p>
@@ -487,11 +490,11 @@ class Component extends DCLogic {
       this._offCart = m.subscribe(items => this.setState({ cartCount: items.reduce((n, i) => n + i.qty, 0) }));
     });
     import("/data/verses.js").then(m => this.setState({ verse: m.currentVerse() }));
-    import("/data/post-bodies.js?v=20261109").then(m => {
+    import("/data/post-bodies.js?v=20261228").then(m => {
       WRITTEN = Object.keys(m.BODIES);
       this.forceUpdate();
     }).catch(() => {});
-    import("/data/journal.js?v=20261109").then(m => {
+    import("/data/journal.js?v=20261228").then(m => {
       POSTS = m.POSTS;
       PILLARS = m.PILLARS;
       PANDUAN = m.PANDUAN;
